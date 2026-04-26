@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>lowvram-studio</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>lowvram-studio</h1>
+    <nav>
+      <a href="#chat">chat</a>
+      <a href="#queue">queue</a>
+      <a href="#gallery">gallery</a>
+      <a href="#workflows">workflows</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="chat">
+      <h2>Chat</h2>
+      <p class="hint">
+        Tell the agent what you want. Examples:
+        <em>"flux: a fox in snow at 1024x1024, queue 4"</em> or
+        <em>"render a video of a city street, 49 frames, 24 fps"</em>.
+      </p>
+      <form id="chat-form">
+        <textarea id="chat-input" rows="3" placeholder="describe what to make..."></textarea>
+        <button type="submit">send</button>
+      </form>
+      <pre id="chat-log"></pre>
+    </section>
+
+    <section id="queue">
+      <h2>Queue</h2>
+      <button id="refresh-jobs">refresh</button>
+      <table id="jobs-table">
+        <thead>
+          <tr><th>id</th><th>workflow</th><th>status</th><th>retries</th>
+              <th>error</th><th>outputs</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="gallery">
+      <h2>Gallery</h2>
+      <button id="refresh-gallery">refresh</button>
+      <div id="gallery-grid"></div>
+    </section>
+
+    <section id="workflows">
+      <h2>Workflows</h2>
+      <table>
+        <thead>
+          <tr><th>name</th><th>kind</th><th>vram</th><th>description</th></tr>
+        </thead>
+        <tbody>
+          {% for w in workflows %}
+            <tr>
+              <td><code>{{ w.name }}</code></td>
+              <td>{{ w.kind }}</td>
+              <td>~{{ w.vram_gb }} GB</td>
+              <td>{{ w.description }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+:root {
+  --bg: #0e0f12;
+  --panel: #161821;
+  --fg: #e6e6e6;
+  --muted: #8a8f99;
+  --accent: #5cc8a3;
+  --border: #232733;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0;
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--fg);
+}
+header {
+  padding: 16px 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 24px;
+}
+header h1 { margin: 0; font-size: 18px; color: var(--accent); }
+nav a { color: var(--muted); margin-right: 16px; text-decoration: none; }
+nav a:hover { color: var(--fg); }
+main { padding: 24px; max-width: 1200px; margin: 0 auto; }
+section { margin-bottom: 48px; padding-bottom: 24px;
+          border-bottom: 1px solid var(--border); }
+section h2 { color: var(--accent); margin-top: 0; }
+.hint { color: var(--muted); font-size: 13px; }
+.hint em { color: var(--fg); font-style: normal;
+           background: var(--panel); padding: 1px 6px; border-radius: 3px; }
+button {
+  background: var(--panel); color: var(--fg);
+  border: 1px solid var(--border); padding: 6px 12px;
+  border-radius: 4px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+textarea {
+  width: 100%; background: var(--panel); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 8px; font: inherit; resize: vertical;
+}
+form { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+#chat-log {
+  background: var(--panel); padding: 12px; border-radius: 4px;
+  white-space: pre-wrap; max-height: 400px; overflow-y: auto;
+  border: 1px solid var(--border);
+}
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td {
+  text-align: left; padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+th { color: var(--muted); font-weight: normal; }
+code { color: var(--accent); }
+#gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px; margin-top: 12px;
+}
+.thumb {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 4px; padding: 6px; overflow: hidden;
+}
+.thumb img, .thumb video {
+  width: 100%; height: 160px; object-fit: cover;
+  background: #000; border-radius: 2px;
+}
+.thumb .meta {
+  font-size: 11px; color: var(--muted); margin-top: 4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.status-pending  { color: #d8b86d; }
+.status-running  { color: #6ec1e4; }
+.status-success  { color: var(--accent); }
+.status-failed   { color: #e07b7b; }
+.status-cancelled { color: var(--muted); }
